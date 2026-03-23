@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { getMenu } from "../services/api";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../hooks/useCart";
 import Cart from "../components/Cart";
 import OrderModal from "../components/OrderModal";
 

@@ -1,22 +1,20 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { useState } from "react";
+import { AuthContext } from "./AuthContext";
 import { loginUser as apiLogin, registerUser as apiRegister } from "../services/api";
 
-const AuthContext = createContext(null);
-
-export const useAuth = () => useContext(AuthContext);
+const getInitialUser = () => {
+    const stored = localStorage.getItem("kanteen_user");
+    if (!stored) return null;
+    try {
+        return JSON.parse(stored);
+    } catch {
+        return null;
+    }
+};
 
 export function AuthProvider({ children }) {
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
-
-    // Rehydrate from localStorage on mount
-    useEffect(() => {
-        const stored = localStorage.getItem("kanteen_user");
-        if (stored) {
-            try { setUser(JSON.parse(stored)); } catch { /* ignore corrupt data */ }
-        }
-        setLoading(false);
-    }, []);
+    const [user, setUser] = useState(getInitialUser);
+    const loading = false;
 
     const persist = (userData) => {
         setUser(userData);

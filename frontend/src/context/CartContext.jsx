@@ -1,8 +1,5 @@
-import { createContext, useContext, useState, useMemo } from "react";
-
-const CartContext = createContext(null);
-
-export const useCart = () => useContext(CartContext);
+import { useState, useMemo } from "react";
+import { CartContext } from "./CartContext";
 
 export function CartProvider({ children }) {
     const [items, setItems] = useState([]);

@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider, useAuth } from "./context/AuthContext";
-import { CartProvider } from "./context/CartContext";
+import { AuthProvider } from "./context/AuthContext.jsx";
+import { CartProvider } from "./context/CartContext.jsx";
+import { useAuth } from "./hooks/useAuth";
 import Navbar from "./components/Navbar";
 import LoginPage from "./pages/LoginPage";
 import MenuPage from "./pages/MenuPage";

@@ -272,18 +272,14 @@ function MenuTab() {
     };
 
     const handleFormSubmit = async (formData) => {
-        try {
-            if (editingItem) {
-                await updateMenuItem(editingItem._id, formData);
-            } else {
-                await createMenuItem(formData);
-            }
-            setShowForm(false);
-            setEditingItem(null);
-            await fetchItems();
-        } catch (err) {
-            throw err; // Let the form handle the error
+        if (editingItem) {
+            await updateMenuItem(editingItem._id, formData);
+        } else {
+            await createMenuItem(formData);
         }
+        setShowForm(false);
+        setEditingItem(null);
+        await fetchItems();
     };
 
     const openEdit = (item) => {

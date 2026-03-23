@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { useNavigate, Navigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 
 export default function LoginPage() {
     const { user, login, register } = useAuth();
-    const navigate = useNavigate();
 
     const [isRegister, setIsRegister] = useState(false);
     const [form, setForm] = useState({ username: "", email: "", password: "", role: "student" });
