@@ -25,17 +25,60 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+html {
+  color-scheme: dark;
+}
+
+::selection {
+  background: rgba(167, 139, 250, 0.35);
+}
+
+/* Accessibility: consistent focus ring for keyboard navigation */
+:focus-visible {
+  outline: 2px solid rgba(167, 139, 250, 0.8);
+  outline-offset: 2px;
+}
+
+/* Typography: keep inherited font styles on form controls */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Links inherit text color by default (Tailwind handles most styling) */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
 body {
   font-family: var(--font-sans);
   background: var(--color-surface);
   color: #e2e8f0;
   min-height: 100vh;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-gutter: stable both-edges;
 }
 
 /* Scrollbar */
+/* WebKit */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #4c1d95; border-radius: 999px; }
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124, 58, 237, 0.65) transparent;
+}
 
 /* ---------- Animations ---------- */
 @keyframes fadeInUp {
@@ -75,3 +118,12 @@ body {
 .stagger > *:nth-child(6) { animation-delay: 0.30s; }
 .stagger > *:nth-child(7) { animation-delay: 0.35s; }
 .stagger > *:nth-child(8) { animation-delay: 0.40s; }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
