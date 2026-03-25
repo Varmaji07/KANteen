@@ -1,7 +1,12 @@
 import axios from "axios";
 
+// Use Vercel (or any prod) environment variable for the backend URL.
+// Example: set `VITE_API_BASE_URL` to `https://your-backend-domain/api`
+const API_BASE_URL =
+    import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
+
 const API = axios.create({
-    baseURL: "http://localhost:5000/api",
+    baseURL: API_BASE_URL,
 });
 
 // Attach JWT to every request automatically
@@ -9,7 +14,10 @@ API.interceptors.request.use((config) => {
     const stored = localStorage.getItem("kanteen_user");
     if (stored) {
         const { token } = JSON.parse(stored);
-        if (token) config.headers.Authorization = `Bearer ${token}`;
+        if (token) {
+            config.headers = config.headers ?? {};
+            config.headers.Authorization = `Bearer ${token}`;
+        }
     }
     return config;
 });
